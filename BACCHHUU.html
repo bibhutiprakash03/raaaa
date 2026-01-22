@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Night 🌙</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(to top,#02030f,#0b0f2a,#000);
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    color:white;
+}
+
+/* MOON */
+.moon{
+    position:absolute;
+    top:16px;
+    right:16px;
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#fff,#ddd);
+    box-shadow:0 0 40px rgba(255,255,255,.6);
+}
+
+/* TYPING TEXT */
+.text{
+    position:absolute;
+    top:25%;
+    width:100%;
+    text-align:center;
+    font-size:1.35rem;
+    color:#ffd1e8;
+    padding:0 12px;
+    min-height:140px;
+    z-index:5;
+}
+
+/* GARDEN */
+.garden{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:60%;
+    display:flex;
+    justify-content:space-evenly;
+    align-items:flex-end;
+}
+
+/* STEM */
+.stem{
+    position:relative;
+    width:6px;
+    height:0;
+    background:linear-gradient(to top,#0a7a38,#22e37a);
+    border-radius:4px;
+    animation:growStem 3s ease forwards;
+}
+
+/* LEAVES */
+.leaf{
+    position:absolute;
+    width:26px;
+    height:14px;
+    background:#22e37a;
+    border-radius:50%;
+}
+.leaf.l{left:-20px;top:45%}
+.leaf.r{right:-20px;top:60%}
+
+/* FLOWER */
+.flower{
+    position:absolute;
+    top:-75px;
+    left:50%;
+    transform:translateX(-50%) scale(0);
+    animation:bloom 2.1s ease forwards;
+}
+
+/* PETALS */
+.petal{
+    position:absolute;
+    width:46px;
+    height:70px;
+    border-radius:50% 50% 0 0;
+    transform-origin:bottom center;
+}
+.center{
+    position:absolute;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    top:22px;
+    left:9px;
+}
+
+/* FLOWER COLORS */
+.pink .petal{background:radial-gradient(circle,#ffe1f2,#ff6fb1)}
+.pink .center{background:#ffd700}
+.purple .petal{background:radial-gradient(circle,#e3dbff,#8b78ff)}
+.purple .center{background:#fff}
+.yellow .petal{background:radial-gradient(circle,#fff3c4,#ffb703)}
+.yellow .center{background:#ff7a00}
+.blue .petal{background:radial-gradient(circle,#d7f1ff,#4cc9f0)}
+.blue .center{background:#0077b6}
+
+/* PETAL ROTATION */
+.p1{transform:rotate(0deg)}
+.p2{transform:rotate(60deg)}
+.p3{transform:rotate(120deg)}
+.p4{transform:rotate(180deg)}
+.p5{transform:rotate(240deg)}
+.p6{transform:rotate(300deg)}
+
+@keyframes growStem{to{height:240px}}
+@keyframes bloom{to{transform:translateX(-50%) scale(1)}}
+
+/* TAP SCREEN */
+.tap{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    font-size:1.4rem;
+    z-index:20;
+    cursor:pointer;
+}
+
+/* PARTICLES */
+.particle{
+    position:absolute;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:radial-gradient(circle,#fff,#ff8fd8);
+    animation:particle 2.5s ease-out forwards;
+}
+@keyframes particle{
+    0%{transform:scale(0);opacity:1}
+    100%{transform:translate(var(--x),var(--y)) scale(2);opacity:0}
+}
+
+/* SURPRISE CARD */
+.surprise-card{
+    position:absolute;
+    top:30%;
+    left:50%;
+    transform:translateX(-50%) scale(0);
+    text-align:center;
+    animation:pop 1.5s ease forwards;
+    z-index:30;
+}
+
+.surprise-card img{
+    width:190px;
+    max-width:75vw;
+    margin-bottom:14px;
+}
+
+.surprise-text{
+    font-size:1.25rem;
+    line-height:1.6;
+    color:#ffe6f2;
+    padding:0 14px;
+    text-shadow:0 0 10px rgba(255,150,200,.6);
+}
+
+@keyframes pop{
+    from{transform:translateX(-50%) scale(0)}
+    to{transform:translateX(-50%) scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+<div class="text" id="typing"></div>
+<div class="garden" id="garden"></div>
+<div class="tap" id="tap">✨ Tap to Reveal ✨</div>
+
+<script>
+/* FLOWERS */
+const garden=document.getElementById("garden");
+const types=["pink","purple","yellow","blue"];
+
+for(let i=0;i<11;i++){
+    let t=types[i%4];
+    garden.innerHTML+=`
+    <div class="stem" style="animation-delay:${i*0.25}s">
+        <div class="leaf l"></div>
+        <div class="leaf r"></div>
+        <div class="flower ${t}" style="animation-delay:${3+i*0.25}s">
+            <div class="petal p1"></div>
+            <div class="petal p2"></div>
+            <div class="petal p3"></div>
+            <div class="petal p4"></div>
+            <div class="petal p5"></div>
+            <div class="petal p6"></div>
+            <div class="center"></div>
+        </div>
+    </div>`;
+}
+
+/* TYPING TEXT */
+const msg=`🌙 Good Night
+My Dear Friend 🌸
+Sweet Dreams ✨
+
+Some bonds don’t need words,
+they just feel safe 💖`;
+
+let i=0;
+const el=document.getElementById("typing");
+
+function typeText(){
+    if(i<msg.length){
+        el.innerHTML+=msg[i]=="\n"?"<br>":msg[i];
+        i++;
+        setTimeout(typeText,75);
+    }else{
+        setTimeout(()=>tap.style.display="flex",600);
+    }
+}
+setTimeout(typeText,1800);
+
+/* TAP SURPRISE */
+tap.addEventListener("click",()=>{
+    tap.style.display="none";
+
+    for(let i=0;i<120;i++){
+        let p=document.createElement("div");
+        p.className="particle";
+        p.style.left="50vw";
+        p.style.top="55vh";
+        p.style.setProperty("--x",(Math.random()*600-300)+"px");
+        p.style.setProperty("--y",(Math.random()*-500)+"px");
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),2500);
+    }
+
+    let card=document.createElement("div");
+    card.className="surprise-card";
+    card.innerHTML=`
+        <img src="sticker.png">
+        <div class="surprise-text">
+            You are not just my friend 🤍<br>
+            You are my comfort and my smile.<br><br>
+            No matter where life takes us,<br>
+            my care for you will always stay 🌙✨
+        </div>
+    `;
+    document.body.appendChild(card);
+});
+</script>
+
+</body>
+</html>
